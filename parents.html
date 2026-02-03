@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الأهل - مدرسة الحسين الثائر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c75">
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="index.html" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <span>متابعة الطالب</span>
+        </div>
+        <div class="designer-credits">
+            تصميم وبرمجة: <span class="designer-name">محمد فلاح </span>
+            <span class="separator">|</span>
+            <a href="https://instagram.com/mhmaed.falah" target="_blank" class="instagram-link">
+                <i class="fab fa-instagram"></i>mhmaed.falah
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card fade-in">
+            <p class="mb-2 text-center text-light">يرجى ملء الحقول للدخول على مستوى التلميذ</p>
+
+            <form id="searchForm">
+                <div class="form-group">
+                    <label class="form-label">اسم التلميذ الثلاثي</label>
+                    <input type="text" id="searchName" class="form-input" placeholder="مثال: علي حسن محمد" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الصف</label>
+                    <select id="searchClass" class="form-input" required>
+                        <option value="">-- اختر الصف --</option>
+                        <option value="الأول">الأول</option>
+                        <option value="الثاني">الثاني</option>
+                        <option value="الثالث">الثالث</option>
+                        <option value="الرابع">الرابع</option>
+                        <option value="الخامس">الخامس</option>
+                        <option value="السادس">السادس</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الشعبة</label>
+                    <select id="searchSection" class="form-input" required>
+                        <option value="">-- اختر الشعبة --</option>
+                        <option value="أ">أ</option>
+                        <option value="ب">ب</option>
+                        <option value="ج">ج</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">كود الطالب</label>
+                    <input type="text" id="searchCode" class="form-input" placeholder="أدخل الكود الخاص" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-search"></i> عرض النتائج
+                </button>
+            </form>
+        </div>
+
+        <div id="resultsArea"></div>
+    </main>
+    <footer>
+        <p>&copy; 2026 مدرسة الحسين الثائر. جميع الحقوق محفوظة.</p>
+
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

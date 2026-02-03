@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المعلمين - مدرسة الحسين الثائر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c75">
+
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="index.html" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <span>لوحة المعلمين - رصد الدرجات</span>
+        </div>
+        <div style="font-size: 0.9rem;">
+            عدد الطلاب: <span id="studentCount" style="font-weight: bold; color: yellow;">0</span>
+        </div>
+        <div class="designer-credits">
+            تصميم وبرمجة: <span class="designer-name">محمد فلاح </span>
+            <span class="separator">|</span>
+            <a href="https://instagram.com/mhmaed.falah" target="_blank" class="instagram-link">
+                <i class="fab fa-instagram"></i> mhmaed.falah
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+
+
+        <!-- Add Grade Section -->
+        <section class="card fade-in">
+            <h3 class="card-title text-center"><i class="fas fa-edit"></i> رصد درجات الطلاب</h3>
+            <p class="text-center text-light mb-2">يرجى اختيار الطالب والمادة لإضافة الدرجة</p>
+            <form id="gradeForm">
+                <div class="form-group">
+                    <label class="form-label">اختار الطالب</label>
+                    <select id="studentSelect" class="form-input" required>
+                        <option value="">-- اختر من القائمة --</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">المادة</label>
+                    <select id="subjectSelect" class="form-input" required>
+                        <option value="اللغة العربية">اللغة العربية</option>
+                        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                        <option value="الرياضيات">الرياضيات</option>
+                        <option value="العلوم">العلوم</option>
+                        <option value="الاجتماعيات">الاجتماعيات</option>
+                        <option value="التربية الإسلامية">التربية الإسلامية</option>
+                        <option value="التربية الفنية">التربية الفنية</option>
+                        <option value="التربية الرياضية">التربية الرياضية</option>
+                        <option value="التربية الموسيقية">التربية الموسيقية</option>
+                        <option value="الأخلاقية">الأخلاقية</option>
+                        <option value="الحاسوب">الحاسوب</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">الدرجة</label>
+                        <input type="number" id="gradeValue" class="form-input" max="100" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ملاحظات (اختياري)</label>
+                    <input type="text" id="gradeNote" class="form-input" placeholder="مثال: ممتاز، يحتاج متابعة...">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> حفظ الدرجة
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 مدرسة الحسين الثائر. جميع الحقوق محفوظة.</p>
+
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // Check Auth
+        if (localStorage.getItem('userRole') !== 'teacher' && localStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'admin_login.html';
+        }
+    </script>
+</body>
+
+</html>

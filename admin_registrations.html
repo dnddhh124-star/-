@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلبات التسجيل - مدرسة الحسين الثائر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c75">
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="admin.html" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <span>طلبات التسجيل</span>
+        </div>
+        <div style="font-size: 0.9rem;">
+            عدد الطلاب: <span id="studentCount" style="font-weight: bold; color: yellow;">0</span>
+        </div>
+        <div class="designer-credits">
+            تصميم وبرمجة: <span class="designer-name">محمد فلاح </span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Pending Registrations Section -->
+        <section class="card fade-in mb-2" id="pendingSection">
+            <h3 class="card-title" style="color: var(--accent-color);"><i class="fas fa-user-clock"></i> طلبات التسجيل
+                الجديدة</h3>
+            <p style="font-size:0.9rem; color:#aaa; margin-bottom:1rem;">بانتظار قرار المدير بالقبول أو الرفض</p>
+            <div id="pendingStudentsList">
+                <!-- Pending students rendered here -->
+            </div>
+        </section>
+
+        <!-- Approved Students Directory -->
+        <section class="card fade-in mb-2">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                <h3 class="card-title" style="color: #4CAF50; margin:0;"><i class="fas fa-user-check"></i> قائمة الطلاب
+                    المقبولين (السستم)</h3>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <div style="position: relative;">
+                    <i class="fas fa-search" style="position: absolute; right: 15px; top: 12px; color: #aaa;"></i>
+                    <input type="text" id="searchApproved" class="form-input"
+                        placeholder="ابحث عن تلميذ مقبول (بالاسم أو الكود)..." style="padding-right: 40px; margin:0;">
+                </div>
+            </div>
+
+            <div id="approvedStudentsList">
+                <!-- Approved students rendered here -->
+            </div>
+        </section>
+
+
+        <a href="admin.html" class="btn btn-secondary btn-block" style="text-align: center; margin-top: 1rem;">
+            <i class="fas fa-th-large"></i> العودة للوحة التحكم
+        </a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 مدرسة الحسين الثائر. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check Auth
+        if (localStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'admin_login.html';
+        }
+    </script>
+</body>
+
+</html>

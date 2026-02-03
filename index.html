@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة الحسين الثائر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c75">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <i class="fas fa-school"></i>
+            <span>مدرسة الحسين الثائر</span>
+        </div>
+        <div class="designer-credits">
+            تصميم وبرمجة: <span class="designer-name">محمد فلاح </span>
+            <span class="separator">|</span>
+            <a href="https://instagram.com/mhmaed.falah" target="_blank" class="instagram-link">
+                <i class="fab fa-instagram"></i> mhmaed.falah
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="mb-2 fade-in">
+            <h2 class="text-center mb-2" style="color: var(--primary-color);">مرحباً بكم في تطبيق المدرسة</h2>
+            <p class="text-center" style="color: var(--text-light); margin-bottom: 2rem;">منصة التواصل الأولى لمتابعة
+                تفوق أبنائكم</p>
+        </section>
+
+        <!-- Main Navigation Grid -->
+        <nav class="nav-grid fade-in">
+            <a href="parents.html" class="nav-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>متابعة الطالب</span>
+            </a>
+            <a href="register.html" class="nav-item">
+                <i class="fas fa-user-plus"></i>
+                <span>تسجيل جديد</span>
+            </a>
+            <a href="#activities" class="nav-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>النشاطات</span>
+            </a>
+            <a href="admin_login.html" class="nav-item">
+                <i class="fas fa-user-shield"></i>
+                <span>الإدارة</span>
+            </a>
+        </nav>
+
+        <!-- Latest Activities Section -->
+        <section id="activities">
+            <h3 class="mb-2 border-bottom">📝 آخر النشاطات والإعلانات</h3>
+            <div id="activity-feed">
+                <!-- Activities will be injected here via JS -->
+                <div class="card fade-in">
+                    <div class="activity-img"
+                        style="background: linear-gradient(45deg, var(--primary-light), var(--accent-color)); display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fas fa-image" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                    <h4 class="card-title">بدء التسجيل للعام الدراسي الجديد</h4>
+                    <div class="card-meta">
+                        <span><i class="far fa-calendar"></i> 1 شباط 2026</span>
+                    </div>
+                    <p>تعلن إدارة مدرسة الحسين الثائر عن فتح باب التسجيل للتلاميذ الجدد. يرجى مراجعة الإدارة أو التسجيل
+                        عبر التطبيق.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 مدرسة الحسين الثائر. جميع الحقوق محفوظة.</p>
+
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

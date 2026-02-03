@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة النشاطات - مدرسة الحسين الثائر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f4c75">
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="admin.html" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <span>إدارة النشاطات</span>
+        </div>
+        <div class="designer-credits">
+            تصميم وبرمجة: <span class="designer-name">محمد فلاح </span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Publish Activity Section -->
+        <section class="card fade-in">
+            <h3 class="card-title"><i class="fas fa-newspaper"></i> نشر نشاط / إعلان</h3>
+            <form id="activityForm">
+                <div class="form-group">
+                    <label class="form-label">عنوان النشاط</label>
+                    <input type="text" id="actTitle" class="form-input" required placeholder="مثال: موعد الامتحانات...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">التفاصيل</label>
+                    <textarea id="actDesc" class="form-input" rows="4" required
+                        placeholder="تفاصيل الإعلان..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">إرفاق صور <span style="font-size:0.8rem; color:#aaa;">(يمكنك اختيار أكثر
+                            من صورة)</span></label>
+                    <input type="file" id="actImage" accept="image/*" class="form-input" style="padding: 5px;" multiple>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-bullhorn"></i> نشر الإعلان
+                </button>
+            </form>
+        </section>
+
+        <!-- Manage Activities Section -->
+        <section class="card fade-in mb-2">
+            <h3 class="card-title"><i class="fas fa-tasks"></i> إدارة النشاطات</h3>
+            <div id="activityList">
+                <!-- Activities rendered here -->
+            </div>
+        </section>
+
+        <!-- Parent Communication Section -->
+        <section class="card fade-in">
+            <h3 class="card-title"><i class="fab fa-whatsapp" style="color:#25D366;"></i> تواصل مع أولياء الأمور</h3>
+            <div class="form-group">
+                <label class="form-label">رقم الهاتف</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="tel" id="parentPhoneContact" class="form-input" placeholder="07...">
+                    <button id="btnWhatsapp" class="btn btn-primary"
+                        style="background-color: #25D366; white-space: nowrap;">
+                        <i class="fab fa-whatsapp"></i> فتح المحادثة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <a href="admin.html" class="btn btn-secondary btn-block" style="text-align: center; margin-top: 1rem;">
+            <i class="fas fa-th-large"></i> العودة للوحة التحكم
+        </a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 مدرسة الحسين الثائر. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check Auth
+        if (localStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'admin_login.html';
+        }
+    </script>
+</body>
+
+</html>
